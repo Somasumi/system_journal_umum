@@ -13,5 +13,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("oke");
         System.out.println("halo kawan");
+        
+        System.out.print(okebaru);
     }
 }
