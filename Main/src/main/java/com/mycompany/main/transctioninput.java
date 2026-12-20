@@ -8,6 +8,57 @@ package com.mycompany.main;
  *
  * @author Hype
  */
+import java.util.ArrayList;
+import java.util.Scanner;
 public class transctioninput {
-    
+    static String bacaAngka(Scanner in, String pesan) {
+    String input;
+    while (true) {
+        System.out.println(pesan);
+        input = in.nextLine();
+        if (input.matches("\\d+")) {    // digits only, at least one
+            return input;
+        }
+        System.out.println("Hanya boleh angka, coba lagi.");
+    }
+}
+    public static void main (String[] args){
+       Scanner in = new Scanner(System.in);
+       ArrayList<transaksi> daftar = new ArrayList<>();
+       
+       String lagi = "y";
+       while (lagi.equalsIgnoreCase("y")) {
+           
+       System.out.println("Masukan Id");
+       String idTetap = bacaAngka(in,"masukan Id Tetap");
+       String idPelengkap =bacaAngka(in,"masukan Id Pelengkap");
+       
+       System.out.println("Masukan Deskripsi");
+       String desk = in.nextLine();
+       System.out.println("Masukan Nominal");
+       int nominal = in.nextInt();
+       in.nextLine();
+       
+       String tipe;
+       int jumlah;
+       if (nominal<0){
+           tipe= "Kredit";
+           jumlah= -nominal;
+       }else if(nominal>0){
+           tipe= "Debit";
+           jumlah= nominal;
+       }else {
+           tipe="invalid";
+           jumlah=0;
+       }
+       daftar.add(new transaksi(idTetap+"-"+idPelengkap,desk,tipe,jumlah));
+       System.out.println();
+       System.out.println("tambah data?(y/n)");
+       lagi=in.nextLine();
+       }
+      for (transaksi x : daftar) {
+            System.out.println(x.getId() + " | " + x.getDeskripsi()
+                    + " | " + x.getTipe() + " " + x.getJumlah());
+        }
+}
 }

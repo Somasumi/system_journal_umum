@@ -9,8 +9,7 @@ package com.mycompany.main;
  * @author Asus
  */
 public class Main {
-
-    public static void main(String[] args) {
+public static void main(String[] args) {
         System.out.println("oke");
         System.out.println("halo kawan");
         
