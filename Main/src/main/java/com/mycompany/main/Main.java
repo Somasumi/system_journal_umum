@@ -14,6 +14,6 @@ public class Main {
         System.out.println("oke");
         System.out.println("halo kawan");
         
-        System.out.print(okebaru);
+        System.out.println("okebaru");
     }
 }
