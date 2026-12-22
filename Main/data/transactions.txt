@@ -4,3 +4,4 @@
 3-1000|modal|Debit|1000
 2-1000|utang lagi|Kredit|200000
 2-1200|utang baru|Kredit|200000
+3-1000|modal|Kredit|10000

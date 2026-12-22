@@ -3,5 +3,4 @@ AccountID|AccountType|Description|Debit|Kredit
 2-1000|Liability|utang toko puji|0|10000
 2-1000|Liability|utang lagi|0|200000
 2-1200|Liability|utang baru|0|200000
-3-1000|Equity|modal|1000|0
-3-1000|Equity|modal|1000|0
+3-1000|Equity|modal|2000|10000
