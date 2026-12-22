@@ -13,12 +13,27 @@ import java.util.Map;
 
 public class webserver {
 
+public static void muatTransaksi() {
+    try {
+        transctioninput.daftar = transactionRepo.findAll();
+
+        System.out.println(
+            "Transactions loaded: " +
+            transctioninput.daftar.size()
+        );
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
+    
+
     public static void main(String[] args) throws IOException {
 
         HttpServer server = HttpServer.create(
             new InetSocketAddress(8080), 0
         );
-
+        
         server.createContext("/transaksi", exchange -> {
 
             if (!exchange.getRequestMethod().equalsIgnoreCase("POST")) {
@@ -112,25 +127,42 @@ server.createContext("/transaksi_summary", exchange -> {
         String page = Files.readString(templatePath);
 
         // 2. Build dynamic transaction rows
-        StringBuilder table = new StringBuilder();
+        // 2. Retrieve Debit and Kredit separately
+StringBuilder debitTable = new StringBuilder();
+StringBuilder kreditTable = new StringBuilder();
 
-        for (transaksi x : transctioninput.daftar) {
+for (transaksi x : transactionRepo.findDebit()) {
 
-            table.append("<tr>");
+    debitTable.append("<tr>");
 
-            table.append("<td>").append(x.getId()).append("</td>");
-            table.append("<td>").append(x.getDeskripsi()).append("</td>");
-            table.append("<td>").append(x.getTipe()).append("</td>");
-            table.append("<td>").append(x.getJumlah()).append("</td>");
+    debitTable.append("<td>").append(x.getId()).append("</td>");
+    debitTable.append("<td>").append(x.getDeskripsi()).append("</td>");
+    debitTable.append("<td>").append(x.getJumlah()).append("</td>");
 
-            table.append("</tr>");
-        }
+    debitTable.append("</tr>");
+}
 
-        // 3. Insert rows into HTML template
-        page = page.replace(
-            "<!-- TABLE_PLACEHOLDER -->",
-            table.toString()
-        );
+for (transaksi x : transactionRepo.findKredit()) {
+
+    kreditTable.append("<tr>");
+
+    kreditTable.append("<td>").append(x.getId()).append("</td>");
+    kreditTable.append("<td>").append(x.getDeskripsi()).append("</td>");
+    kreditTable.append("<td>").append(x.getJumlah()).append("</td>");
+
+    kreditTable.append("</tr>");
+}
+
+// 3. Insert rows into HTML template
+page = page.replace(
+    "<!-- DEBIT_PLACEHOLDER -->",
+    debitTable.toString()
+);
+
+page = page.replace(
+    "<!-- KREDIT_PLACEHOLDER -->",
+    kreditTable.toString()
+);
 
         // 4. Send completed HTML to browser
         byte[] response = page.getBytes(StandardCharsets.UTF_8);
@@ -159,6 +191,61 @@ server.createContext("/transaksi_summary", exchange -> {
         exchange.close();
     }
 });
+
+    server.createContext("/general_ledger", exchange -> {
+
+    if (!exchange.getRequestMethod().equalsIgnoreCase("GET")) {
+        exchange.sendResponseHeaders(405, -1);
+        exchange.close();
+        return;
+    }
+
+    try {
+        // 1. Generate fresh ledger data
+        generalLedger.generateLedger();
+
+        // 2. Read HTML template
+        Path templatePath = Path.of(
+            "Main", "src", "main", "java",
+            "com", "mycompany", "main",
+            "ui", "general_ledger.html"
+        );
+
+        String page = Files.readString(templatePath);
+
+        // 3. Insert generated rows
+        page = page.replace(
+            "<!-- LEDGER_PLACEHOLDER -->",
+            generalDisplay.generateHTML()
+        );
+
+        // 4. Send HTML to browser
+        byte[] response = page.getBytes(StandardCharsets.UTF_8);
+
+        exchange.getResponseHeaders().set(
+            "Content-Type", "text/html; charset=UTF-8"
+        );
+
+        exchange.sendResponseHeaders(200, response.length);
+        exchange.getResponseBody().write(response);
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+        String error = "Unable to generate ledger: " + e.getMessage();
+        byte[] response = error.getBytes(StandardCharsets.UTF_8);
+
+        exchange.sendResponseHeaders(500, response.length);
+        exchange.getResponseBody().write(response);
+
+    } finally {
+        exchange.close();
+    }
+});
+
+        muatTransaksi();
+        
         server.start();
 
         System.out.println("Server running at http://localhost:8080");

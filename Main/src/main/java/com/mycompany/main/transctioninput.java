@@ -4,6 +4,7 @@
  */
 package com.mycompany.main;
 
+import java.io.IOException;
 /**
  *
  * @author Hype
@@ -48,13 +49,31 @@ public class transctioninput {
             );
         }
 
-        daftar.add(new transaksi(
+        transaksi data = new transaksi(
             idTetap + "-" + idPelengkap,
             desk,
             tipe,
             jumlah
-        ));
+        );
+
+        daftar.add(data);
+
+    try {
+        transactionRepo.save(data);
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+    }
+    public static void muatTransaksi() {
+    try {
+        transctioninput.daftar = transactionRepo.findAll();
+        System.out.println("Transactions loaded: " +
+            transctioninput.daftar.size());
+
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
     public static void main (String[] args){
        Scanner in = new Scanner(System.in);
        
