@@ -11,6 +11,9 @@ package com.mycompany.main;
 import java.util.ArrayList;
 import java.util.Scanner;
 public class transctioninput {
+    public static ArrayList<transaksi> daftar =
+            new ArrayList<>();
+
     static String bacaAngka(Scanner in, String pesan) {
     String input;
     while (true) {
@@ -22,9 +25,38 @@ public class transctioninput {
         System.out.println("Hanya boleh angka, coba lagi.");
     }
 }
+ public static void tambahTransaksi(
+            String idTetap,
+            String idPelengkap,
+            String desk,
+            int nominal) {
+
+        String tipe;
+        int jumlah;
+
+        if (nominal < 0) {
+            tipe = "Kredit";
+            jumlah = -nominal;
+
+        } else if (nominal > 0) {
+            tipe = "Debit";
+            jumlah = nominal;
+
+        } else {
+            throw new IllegalArgumentException(
+                "Nominal tidak boleh nol"
+            );
+        }
+
+        daftar.add(new transaksi(
+            idTetap + "-" + idPelengkap,
+            desk,
+            tipe,
+            jumlah
+        ));
+    }
     public static void main (String[] args){
        Scanner in = new Scanner(System.in);
-       ArrayList<transaksi> daftar = new ArrayList<>();
        
        String lagi = "y";
        while (lagi.equalsIgnoreCase("y")) {

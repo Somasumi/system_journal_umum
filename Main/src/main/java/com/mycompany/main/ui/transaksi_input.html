@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transaksi input</title>
+    <script src="notif.js" defer></script>
+</head>
+<body>
+
+    <form action="http://localhost:8080/transaksi"
+          method="post">
+
+        <label for="id_tetap">ID:</label>
+        <input type="text" id="id_tetap"
+               name="id_tetap" placeholder="Masukkan id">
+
+        <label for="id_pelengkap">-</label>
+        <input type="text" id="id_pelengkap"
+               name="id_pelengkap" placeholder="ketik disini">
+
+        <br>
+
+        <label for="desc">Deskripsi:</label>
+        <input type="text" name="desc"
+               id="desc" placeholder="Masukkan deskripsi">
+
+        <br>
+
+        <label for="jumlah">Jumlah:</label>
+        <input type="number" name="jumlah"
+               id="jumlah" placeholder="Masukkan jumlah">
+
+        <br>
+
+        <input type="submit" value="Submit">
+
+       <input
+           type="submit"
+           value="Summary"
+           formaction="http://localhost:8080/transaksi_summary"
+           formmethod="post"
+       >
+    </form>
+
+</body>
+</html>
