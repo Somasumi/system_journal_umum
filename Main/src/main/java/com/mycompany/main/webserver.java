@@ -83,7 +83,7 @@ public static void muatTransaksi() {
                 String response = "Transaction successfully saved!";
                 exchange.getResponseHeaders().set(
             "Location",
-            "http://127.0.0.1:5500/Main/src/main/java/com/mycompany/main/ui/transaksi_input.html?saved=1"
+            "http://localhost:8080/transaksi_input?saved=1"
                 );
 
                 exchange.sendResponseHeaders(303, -1);
@@ -115,7 +115,7 @@ server.createContext("/transaksi_summary", exchange -> {
     try {
         // 1. Read the HTML template
        Path templatePath = Path.of(
-    "Main", "src", "main", "java",
+    "src", "main", "java",
     "com", "mycompany", "main",
     "ui", "transaksi_summary.html"
 );
@@ -206,7 +206,7 @@ page = page.replace(
 
         // 2. Read HTML template
         Path templatePath = Path.of(
-            "Main", "src", "main", "java",
+            "src", "main", "java",
             "com", "mycompany", "main",
             "ui", "general_ledger.html"
         );
@@ -238,6 +238,34 @@ page = page.replace(
 
         exchange.sendResponseHeaders(500, response.length);
         exchange.getResponseBody().write(response);
+
+    } finally {
+        exchange.close();
+    }
+});
+    server.createContext("/transaksi_input", exchange -> {
+
+    try {
+        Path templatePath = Path.of(
+            "src", "main", "java",
+            "com", "mycompany", "main",
+            "ui", "transaksi_input.html"
+        );
+
+        String page = Files.readString(templatePath);
+
+        byte[] response = page.getBytes(StandardCharsets.UTF_8);
+
+        exchange.getResponseHeaders().set(
+            "Content-Type", "text/html; charset=UTF-8"
+        );
+
+        exchange.sendResponseHeaders(200, response.length);
+        exchange.getResponseBody().write(response);
+
+    } catch (Exception e) {
+        e.printStackTrace();
+        exchange.sendResponseHeaders(500, -1);
 
     } finally {
         exchange.close();

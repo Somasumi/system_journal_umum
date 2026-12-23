@@ -13,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 public class generalDisplay {
     private static final Path FILE_PATH =
-    Path.of("Main", "data", "general_ledger.txt");
+    Path.of("data", "general_ledger.txt");
 
     public static String generateHTML() throws IOException {
 

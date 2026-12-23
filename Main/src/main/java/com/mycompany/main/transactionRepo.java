@@ -10,7 +10,7 @@ import java.io.IOException;
 public class transactionRepo {
 
     private static final Path FILE_PATH =
-        Path.of("Main", "data", "transactions.txt");
+        Path.of("data", "transactions.txt");
 
 
     // 1. SAVE TRANSACTION
@@ -38,6 +38,12 @@ public class transactionRepo {
     public static ArrayList<transaksi> findAll() throws IOException {
 
         ArrayList<transaksi> daftar = new ArrayList<>();
+
+        System.out.println("Working directory: " +
+    System.getProperty("user.dir"));
+
+System.out.println("Looking for file: " +
+    FILE_PATH.toAbsolutePath());
 
         if (!Files.exists(FILE_PATH)) {
             return daftar;

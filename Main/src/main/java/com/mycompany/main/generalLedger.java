@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class generalLedger {
 
     private static final Path FILE_PATH =
-        Path.of("Main", "data", "general_ledger.txt");
+        Path.of("data", "general_ledger.txt");
 
     public static void generateLedger() throws IOException {
 
