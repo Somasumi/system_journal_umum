@@ -80,25 +80,22 @@ public static void muatTransaksi() {
 
                 System.out.println("Transaction added!");
 
-                String response = "Transaction successfully saved!";
                 exchange.getResponseHeaders().set(
             "Location",
             "http://localhost:8080/transaksi_input?saved=1"
                 );
 
                 exchange.sendResponseHeaders(303, -1);
-                exchange.getResponseBody().write(
-                    response.getBytes(StandardCharsets.UTF_8)
-                );
+                
 
             } catch (Exception e) {
-                String response = "Invalid transaction data!";
-                exchange.sendResponseHeaders(
-                    400, response.getBytes(StandardCharsets.UTF_8).length
-                );
-                exchange.getResponseBody().write(
-                    response.getBytes(StandardCharsets.UTF_8)
-                );
+                String pesan = e instanceof NumberFormatException
+        ? "Nominal harus angka" : e.getMessage();
+
+exchange.getResponseHeaders().set("Location",
+        "/transaksi_input?error=" + java.net.URLEncoder.encode(
+                String.valueOf(pesan), StandardCharsets.UTF_8));
+exchange.sendResponseHeaders(303, -1);
             } finally {
                 exchange.close();
             }

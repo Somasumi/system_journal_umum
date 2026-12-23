@@ -5,7 +5,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>transaksi input</title>
-    <script src="notif.js" defer></script>
+        <dialog id="messageModal">
+            <h3 id="messageTitle"></h3>
+            <p id="messageText"></p>
+            <form method="dialog"><button>OK</button></form>
+        </dialog>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const saved = params.get("saved") === "1";
+  const error = params.get("error");
+
+  if (saved || error) {
+    document.getElementById("messageTitle").textContent =
+        saved ? "Berhasil" : "Gagal menyimpan";
+    document.getElementById("messageText").textContent =
+        saved ? "Transaction successfully saved!" : error;
+    document.getElementById("messageModal").showModal();
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
 </head>
 <body>
 
@@ -42,12 +62,11 @@
            formaction="http://localhost:8080/transaksi_summary"
            formmethod="post"
        >
-       <input
-           type="submit"
-           value="general ledger"
-           formaction="http://localhost:8080/general_ledger"
-           formmethod="get"
-       >
+       <button
+        type="button"
+        onclick="window.location.href='/general_ledger'">
+        General Ledger
+        </button>
     </form>
 
 </body>

@@ -5,3 +5,10 @@
 2-1000|utang lagi|Kredit|200000
 2-1200|utang baru|Kredit|200000
 3-1000|modal|Kredit|10000
+2-1000|utang toko puji|Kredit|88990
+2-1001|asset|Debit|117777
+2-1001|asset|Debit|117777
+2-1001|asset|Debit|1000
+2-1001|utang toko puji|Debit|121212
+4-809|pengeluaran|Kredit|90009
+1-234|baru|Debit|2000

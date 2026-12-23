@@ -1,6 +1,14 @@
+
 {
     "version": "0.2.0",
     "configurations": [
+        {
+            "type": "java",
+            "name": "Run Transaction Input",
+            "request": "launch",
+            "mainClass": "com.mycompany.main.transctioninput",
+            "cwd": "${workspaceFolder}/Main"
+        },
         {
             "type": "java",
             "name": "Run Webserver",

@@ -32,6 +32,16 @@ public class transctioninput {
             String desk,
             int nominal) {
 
+        if (idTetap == null || !idTetap.matches("\\d+")
+                || idPelengkap == null || !idPelengkap.matches("\\d+")) {
+            throw new IllegalArgumentException("ID harus angka");
+        }
+        if (desk == null || desk.isBlank()) {
+            throw new IllegalArgumentException("Deskripsi kosong");
+        }
+        if (nominal == 0) {
+            throw new IllegalArgumentException("Nominal tidak boleh nol");
+        }
         String tipe;
         int jumlah;
 
@@ -90,19 +100,12 @@ public class transctioninput {
        int nominal = in.nextInt();
        in.nextLine();
        
-       String tipe;
-       int jumlah;
-       if (nominal<0){
-           tipe= "Kredit";
-           jumlah= -nominal;
-       }else if(nominal>0){
-           tipe= "Debit";
-           jumlah= nominal;
-       }else {
-           tipe="invalid";
-           jumlah=0;
-       }
-       daftar.add(new transaksi(idTetap+"-"+idPelengkap,desk,tipe,jumlah));
+       tambahTransaksi(
+    idTetap,
+    idPelengkap,
+    desk,
+    nominal
+);
        System.out.println();
        System.out.println("tambah data?(y/n)");
        lagi=in.nextLine();

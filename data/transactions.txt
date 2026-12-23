@@ -1,0 +1,3 @@
+1-01|Terminal test|Debit|50000
+1-121|asgha|Debit|1987
+4-21|121|Debit|21121
