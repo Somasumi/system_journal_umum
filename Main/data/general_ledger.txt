@@ -7,4 +7,5 @@ AccountID|AccountType|Description|Debit|Kredit
 2-1001|Liability|utang toko puji|121212|0
 2-1200|Liability|utang baru|0|200000
 3-1000|Equity|modal|2000|10000
+3-1200|Equity|qq|4|0
 4-809|Revenue|pengeluaran|0|90009

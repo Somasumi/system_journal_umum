@@ -28,10 +28,8 @@
 </script>
 </head>
 <body>
-
-    <form action="http://localhost:8080/transaksi"
-          method="post">
-
+<form action="/transaksi" method="POST">
+    <h1>Transaksi Input</h1>
         <label for="id_tetap">ID:</label>
         <input type="text" id="id_tetap"
                name="id_tetap" placeholder="Masukkan id">
@@ -56,18 +54,24 @@
 
         <input type="submit" value="Submit">
 
-       <input
-           type="submit"
-           value="Summary"
-           formaction="http://localhost:8080/transaksi_summary"
-           formmethod="post"
-       >
+        
+</form>
+<br>
+
+        <button
+        type="button"
+        onclick="window.location.href='/transaksi_summary'">
+        Sumary
+        </button>
        <button
         type="button"
-        onclick="window.location.href='/general_ledger'">
-        General Ledger
+        onclick="window.location.href='/general_journal'">
+        General Journal
         </button>
-    </form>
-
+        <button
+        type="button"
+        onclick="window.location.href='/index'">
+        menu utama
+        </button>
 </body>
 </html>

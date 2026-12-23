@@ -1,6 +1,8 @@
 
 package com.mycompany.main;
 
+import java.awt.Desktop;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import com.sun.net.httpserver.HttpServer;
@@ -103,7 +105,7 @@ exchange.sendResponseHeaders(303, -1);
 
 server.createContext("/transaksi_summary", exchange -> {
 
-    if (!exchange.getRequestMethod().equalsIgnoreCase("POST")) {
+    if (!exchange.getRequestMethod().equalsIgnoreCase("GET")) {
         exchange.sendResponseHeaders(405, -1);
         exchange.close();
         return;
@@ -189,7 +191,7 @@ page = page.replace(
     }
 });
 
-    server.createContext("/general_ledger", exchange -> {
+    server.createContext("/general_journal", exchange -> {
 
     if (!exchange.getRequestMethod().equalsIgnoreCase("GET")) {
         exchange.sendResponseHeaders(405, -1);
@@ -205,7 +207,7 @@ page = page.replace(
         Path templatePath = Path.of(
             "src", "main", "java",
             "com", "mycompany", "main",
-            "ui", "general_ledger.html"
+            "ui", "general_journal.html"
         );
 
         String page = Files.readString(templatePath);
@@ -268,11 +270,65 @@ page = page.replace(
         exchange.close();
     }
 });
+server.createContext("/index", exchange -> {
+
+    if (!exchange.getRequestMethod().equalsIgnoreCase("GET")) {
+        exchange.sendResponseHeaders(405, -1);
+        exchange.close();
+        return;
+    }
+
+    try {
+
+        // 1. Read HTML template
+        Path templatePath = Path.of(
+            "src", "main", "java",
+            "com", "mycompany", "main",
+            "ui", "index.html"
+        );
+
+        // 2. Read HTML file
+        String html = Files.readString(templatePath);
+
+        // 3. Convert to bytes
+        byte[] response = html.getBytes(StandardCharsets.UTF_8);
+
+        // 4. Set content type
+        exchange.getResponseHeaders().set(
+            "Content-Type",
+            "text/html; charset=UTF-8"
+        );
+
+        // 5. Send response
+        exchange.sendResponseHeaders(200, response.length);
+        exchange.getResponseBody().write(response);
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+        String error = "Unable to open General Journal: " + e.getMessage();
+        byte[] response = error.getBytes(StandardCharsets.UTF_8);
+
+        exchange.sendResponseHeaders(500, response.length);
+        exchange.getResponseBody().write(response);
+
+    } finally {
+        exchange.close();
+    }
+});
 
         muatTransaksi();
-        
-        server.start();
 
-        System.out.println("Server running at http://localhost:8080");
+server.start();
+
+System.out.println("Server running at http://localhost:8080");
+
+// Automatically open website
+if (Desktop.isDesktopSupported()) {
+    Desktop.getDesktop().browse(
+        URI.create("http://localhost:8080/index")
+    );
+}
     }
 }

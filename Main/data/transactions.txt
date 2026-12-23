@@ -12,3 +12,4 @@
 2-1001|utang toko puji|Debit|121212
 4-809|pengeluaran|Kredit|90009
 1-234|baru|Debit|2000
+3-1200|qq|Debit|4
